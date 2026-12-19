@@ -43,7 +43,9 @@ Read-only — do not modify files. Final numbered report.
 
 ## Budget
 
-One slice ≈ 155k tokens end-to-end and returns 5–8 verified findings. Three
-slices cover most of a mid-size repo. Mining the whole repo in one shot costs
-more and returns fewer usable findings — context dilution makes the agent
-generic.
+One slice ≈ 155k tokens end-to-end (single-pipeline observation, not a
+benchmark). Slices return 0–8 candidate findings; verified-defect yield is
+typically lower than candidate count. Three slices cover most of a mid-size
+repo. A whole-repo single pass costs more per usable finding — context dilution
+makes the agent generic — but the exact trade depends on the repo; measure your
+own runs.

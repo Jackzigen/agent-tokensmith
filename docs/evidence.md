@@ -30,8 +30,16 @@ Per-repository counts (top contributors):
 | sleepytoken / tear / iDroid / langcore / bla / bowel / pinky / linger (1 each) | 8 |
 | **Total** | **100** |
 
-Own repositories (`Jackzigen/*`) are excluded from this count — self-merging is
-not an open-source contribution.
+Exclusions and dedup rules:
+- **Own repositories** (`Jackzigen/*`) are excluded — self-merging is not an
+  open-source contribution.
+- **One row per repository**: the per-repo numbers are the API's merged count
+  for that repo at snapshot time; PRs do not double-count across rows.
+- **Browser, API, and CLI queries return the same set** for the same filters;
+  the API is authoritative here.
+- **freefall** and any repo with 0 merged PRs at snapshot time are excluded from
+  this table by definition (the table counts merged work only) — their open PRs
+  are covered by the account-level open snapshot below.
 
 ## What is and is not claimed
 

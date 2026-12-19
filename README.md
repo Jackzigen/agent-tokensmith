@@ -11,7 +11,7 @@ and [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) — 
 multi-agent pipeline running these exact methods.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
-![PRs in 4 days](https://img.shields.io/badge/4_days-100%2B_merged_PRs-1E293B?style=for-the-badge)
+![100 merged PRs](https://img.shields.io/badge/100_merged_PRs-15_repos-1E293B?style=for-the-badge)
 ![Skills](https://img.shields.io/badge/skills-5-7C3AED?style=for-the-badge)
 
 English · [简体中文](README.zh-CN.md)

@@ -10,7 +10,7 @@
 以下方法的多 Agent 工作流产出。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
-![4天100+合入](https://img.shields.io/badge/4天-100%2B_已合入-1E293B?style=for-the-badge)
+![](https://img.shields.io/badge/100_已合入-15_仓库-1E293B?style=for-the-badge)
 ![Skills](https://img.shields.io/badge/skills-5-7C3AED?style=for-the-badge)
 
 [English](README.md) · 简体中文

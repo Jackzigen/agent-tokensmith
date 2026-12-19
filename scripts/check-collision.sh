@@ -31,6 +31,9 @@ collisions=0
 echo "== issue metadata: assignees =="
 META=$(api "/repos/$OWNER/$REPO/issues/$NUM" 2>/dev/null) || { echo "issue fetch failed"; exit 2; }
 echo "$META" | jq -r 'if (.assignees | length) > 0 then "  ASSIGNED: " + ([.assignees[].login] | join(", ")) + " — treat as claimed" else "  unassigned" end'
+if echo "$META" | jq -e '(.assignees | length) > 0' >/dev/null; then
+  collisions=$((collisions + 1))
+fi
 
 echo
 echo "== latest comments (look for claim statements) =="
@@ -46,15 +49,17 @@ while :; do
   BATCH=$(api "/repos/$OWNER/$REPO/issues/$NUM/timeline?per_page=100&page=$PAGE" 2>/dev/null) || { echo "timeline fetch failed"; incomplete=1; break; }
   COUNT=$(echo "$BATCH" | jq 'length')
   [ "$COUNT" -eq 0 ] && break
-  echo "$BATCH" | jq -r '.[] | select(.event == "cross-referenced" or .event == "connected")
+  while IFS= read -r line; do
+    echo "$line"
+    if echo "$line" | grep -q "PR #.*\[open\]"; then
+      echo "    ^ COLLISION CANDIDATE"
+      collisions=$((collisions + 1))
+    fi
+  done < <(echo "$BATCH" | jq -r '.[] | select(.event == "cross-referenced" or .event == "connected")
     | .source.issue as $i
     | if $i == null then "  UNVERIFIABLE \(.event) — inspect manually"
       elif $i.pull_request != null then "  PR #\($i.number) [\($i.state)] \($i.title // "") (by \($i.user.login))"
-      else "  issue #\($i.number) [\($i.state)] \($i.title // "") (by \($i.user.login))" end' \
-    | while IFS= read -r line; do
-        echo "$line"
-        echo "$line" | grep -q "PR #.*\[open\]" && echo "    ^ COLLISION CANDIDATE"
-      done
+      else "  issue #\($i.number) [\($i.state)] \($i.title // "") (by \($i.user.login))" end')
   [ "$COUNT" -lt 100 ] && break
   PAGE=$((PAGE + 1))
 done
@@ -92,4 +97,4 @@ if [ "$incomplete" -eq 1 ]; then
 fi
 echo "RESULT: automated checks done. Human judgement still required — the script"
 echo "cannot read intent. Exit 0 means no AUTOMATED collision signal, not proof."
-exit $(( collisions > 0 ? 1 : 0 ))
+exit $(( collisions > 0 ? 1 : (incomplete > 0 ? 2 : 0) ))
