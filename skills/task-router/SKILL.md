@@ -1,6 +1,6 @@
 ---
 name: task-router
-description: Route tasks across multiple LLM agents by capability × quota × guardrails — not just price. Includes fallback chains for 429s and safety rejections.
+description: Route tasks across multiple LLM agents by capability × quota × authorization — not just price. Includes fallback chains for rate limits and scope reviews.
 ---
 
 # Task Router
@@ -28,14 +28,14 @@ not a debate.
 - **High-frequency small fixes** → the cheap fast agent. Volume over depth.
 - **Architecture / planning** → the strongest reasoner. Wrong plans cost more
   than expensive tokens.
-- **Guardrail-sensitive repos** (security tooling, RE frameworks, pentest
-  utilities) → route to the agent with the most permissive policy, AND scope the
-  prompt to generic plumbing: "CLI argument parsing, JSON handling, config
-  loading, process lifecycle". Naming the slice avoids the block; asking for
-  "bugs in this reverse-engineering tool" trips it.
+- **Guardrail-sensitive repos** → route only to agents **authorized for the
+  repository and task**, and scope the prompt to the generic engineering slice
+  (CLI argument parsing, JSON handling, config loading). On a safety refusal,
+  stop and review the scope; do not retry the same prohibited task through
+  another provider.
 - **Fallback chain**: 429 → read the reset time from the error, sleep or switch
-  agent; guardrail rejection → re-scope the prompt to the neutral slice, don't
-  rephrase the same scope.
+  to an agent with remaining quota for that task type. The table above is one
+  practitioner's experience — verify against your own providers' policies.
 
 ## The meta-rule
 

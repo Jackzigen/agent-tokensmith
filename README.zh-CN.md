@@ -1,10 +1,13 @@
 # agent-tokensmith
 
-**教任意 AI 编码 Agent 用最少的 Token 干最多的活的 Agent Skills 合集。**
-经过 4 天真实开源贡献实战验证：**在 15 个仓库拿下 100+ 个已合入 PR**——包括
-[morluto/rea](https://github.com/morluto/rea)（★502k，GitHub 全站第 4）和
-[walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)（上线
-24 小时 ★13.6k）——全部由运行以下方法的两条四引擎流水线产出。
+**5 个轻量级 Agent Skills，帮助 AI 编程助手减少重复工作和 Token 消耗。**
+
+涵盖分片代码审查、任务分配、重复贡献检查、提交前验证和 Token 预算管理。
+
+经验来自作者在 **15 个开源仓库中获得合并的 100 个 PR**——包括
+[morluto/rea](https://github.com/morluto/rea) 和
+[walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)——由运行
+以下方法的多 Agent 工作流产出。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
 ![4天100+合入](https://img.shields.io/badge/4天-100%2B_已合入-1E293B?style=for-the-badge)
@@ -17,16 +20,16 @@
 ## 适合谁
 
 你在用 AI 编码 agent（Claude Code / Codex CLI / Gemini CLI / Antigravity / 自建
-流水线），并且被以下任何一条刺痛：
+工作流），并且遇到过以下问题：
 
 - 全仓挖 bug 一轮烧 40 万 token 只回 3 个可用发现
 - 两个 agent 刚提交到了同一个分支
 - CI 挂在一个你根本不知道存在的 golden fixture 上
-- 你打算修的 issue 在立案 12 分钟后被人认领
+- 你打算修的 issue 在提交 12 分钟后被人认领
 - 明明便宜模型能干的活，你在用旗舰模型烧钱
 
-**不适合**：只在单个仓库改十行代码的场景——本包要在多仓、多 agent、挖矿级
-工作量下才回本。
+**不适合**：只在单个仓库改十行代码的场景——本包要在多仓、多 agent、大规模
+代码审查的场景下才回本。
 
 ## 里面有什么
 
@@ -35,11 +38,11 @@
 
 | Skill | 帮你省掉什么 |
 |---|---|
-| [mining-slices](skills/mining-slices/SKILL.md) | 全仓上下文倾倒、重复发现、论文式报告 |
-| [task-router](skills/task-router/SKILL.md) | 派错 agent、429 惊喜、安全护栏拒绝 |
+| [mining-slices](skills/mining-slices/SKILL.md) | 一次性加载整个仓库、重复发现、论文式报告 |
+| [task-router](skills/task-router/SKILL.md) | 派错 agent、API 限流、安全护栏拒绝 |
 | [collision-guard](skills/collision-guard/SKILL.md) | 重复 PR、竞速失败、白写的实现 |
-| [pr-gate](skills/pr-gate/SKILL.md) | parity fixture CI 失败、负载 flaky 误诊、钩子意外 |
-| [token-budget](skills/token-budget/SKILL.md) | 对话轮次房租、重复计算、无约束输出 |
+| [pr-gate](skills/pr-gate/SKILL.md) | parity fixture CI 失败、误判高负载下的偶发测试失败、钩子意外 |
+| [token-budget](skills/token-budget/SKILL.md) | 多轮对话的重复上下文开销、重复计算、无约束输出 |
 
 ## 安装
 
@@ -54,35 +57,36 @@ cp -r agent-tokensmith/skills/* ~/.claude/skills/   # 或 ~/.hermes/<profile>/sk
 
 ## 数据证明
 
-产出本包的流水线的实时数字（每次推 README 前用 GitHub API 核验）：
+各仓库已合入 PR（GitHub API 查询，快照 2026-12-19；[可复现查询](https://github.com/search?q=is%3Apr+author%3AJackzigen+is%3Amerged+is%3Apublic&type=pullrequests)）：
 
-| 仓库 | Stars | 已合入 | 在飞 |
-|---|---|---|---|
-| [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) | — | 35 | 2 |
-| [stablyai/orca](https://github.com/stablyai/orca) | — | 20 | 20 |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | — | 23 | 0 |
-| [morluto/rea](https://github.com/morluto/rea) | ★502k | 2 | 2 |
-| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | ★13.6k | 0 | 24 |
-| 另有 10 个仓库 | — | 16 | — |
-| **合计** | — | **100+** | **73** |
+| 仓库 | 已合入 |
+|---|---:|
+| [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) | 35 |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 23 |
+| [stablyai/orca](https://github.com/stablyai/orca) | 20 |
+| [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | 6 |
+| [erkamyaman/safe-anything](https://github.com/erkamyaman/safe-anything) | 4 |
+| [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | 2 |
+| [morluto/rea](https://github.com/morluto/rea) | 2 |
+| 另有 8 个仓库 | 8 |
+| **合计** | **100** |
 
-每个修复都带「改前必挂」的回归测试。动手前先跑防撞检查；竞速失败的记录在
-案，从不隐瞒。
+同一日期的账号快照：另有 73 个 PR 在 13 个仓库处于未关闭状态（不计入已合入
+成果）。查询与去重规则见 [docs/evidence.md](docs/evidence.md)。
+
+上表中的缺陷修复均带「改前必挂」回归测试；另有少量已合入的文档改进计入
+贡献，但不作为挖矿方法的证据引用。
 
 ## 伦理与归因
 
 自动贡献工具只有保持诚实才配得上「省时间」三个字：
 
-- **AI 归因保持可见。** Agent 产出的 PR 在正文和提交记录里如实署名。
-- **人工审核关卡是流水线的一部分。** 没有人读过的代码不会被合并。雷达提案，
-  人类拍板。
-- **防撞检查保护的是维护者。** 重复 PR 浪费的是他们的时间——`collision-guard`
-  就是为了防止这件事而存在的。
-- **不刷假量。** 修的都是带「改前必挂」测试的真 bug。顺手改文档和批量空白
-  变更不算贡献。
-
-如果你的用途是「刷贡献图」，这个包会好用——然后你就配得上随之而来的名声。
-别。
+- **贡献前先读目标仓库的 CONTRIBUTING.md 与 AI 政策。**
+- **仓库要求时如实披露 AI 参与**；多个大型项目都有此要求。
+- **提交前由人工审阅每个 diff。** 流水线提出修改，开发者审核并对最终合入负责。
+- **实现前先跑防撞检查**，维护者不会看到与在途工作重复的 PR。
+- **历史成果是混合的**：100 个已合入 PR 既包括带「改前必挂」测试的缺陷修复，
+  也包括小体量的文档改进。两者都计入贡献，但只有前者被引用为挖矿方法的证据。
 
 ## 许可
 

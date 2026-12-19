@@ -1,12 +1,14 @@
 # agent-tokensmith
 
-**Agent Skills that teach any AI coding agent to spend fewer tokens on more work.**
-Battle-tested over 4 days of real open-source contributions: **100+ merged PRs
-across 15 repositories** — including [morluto/rea](https://github.com/morluto/rea)
-(★502k, #4 on all of GitHub) and
-[walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) (★13.6k
-in its first 24 hours) — produced by a four-agent pipeline running these exact
-methods.
+**Five small Agent Skills for more efficient AI-assisted development.**
+
+Practical techniques for scoped code review, task routing, duplicate-work
+prevention, pre-PR checks, and token budgeting.
+
+Distilled from experience contributing **100 merged pull requests across 15
+open-source repositories** — including [morluto/rea](https://github.com/morluto/rea)
+and [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) — by a
+multi-agent pipeline running these exact methods.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
 ![PRs in 4 days](https://img.shields.io/badge/4_days-100%2B_merged_PRs-1E293B?style=for-the-badge)
@@ -57,37 +59,42 @@ requires a runtime; the `scripts/` are optional zero-dependency bash helpers.
 
 ## Proof
 
-Live numbers from the pipeline that produced this pack (verified via the GitHub
-API before every README push):
+Merged PRs by repository (queried via the GitHub API, snapshot 2026-12-19;
+[reproducible query](https://github.com/search?q=is%3Apr+author%3AJackzigen+is%3Amerged+is%3Apublic&type=pullrequests)):
 
-| Repository | Stars | Merged | Open |
-|---|---|---|---|
-| [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) | — | 35 | 2 |
-| [stablyai/orca](https://github.com/stablyai/orca) | — | 20 | 20 |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | — | 23 | 0 |
-| [morluto/rea](https://github.com/morluto/rea) | ★502k | 2 | 2 |
-| [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | ★13.6k | 0 | 24 |
-| + 10 more repos | — | 16 | — |
-| **Total** | — | **100+** | **73** |
+| Repository | Merged |
+|---|---:|
+| [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea) | 35 |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 23 |
+| [stablyai/orca](https://github.com/stablyai/orca) | 20 |
+| [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | 6 |
+| [erkamyaman/safe-anything](https://github.com/erkamyaman/safe-anything) | 4 |
+| [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | 2 |
+| [morluto/rea](https://github.com/morluto/rea) | 2 |
+| 8 other repositories | 8 |
+| **Total** | **100** |
 
-Every fix carries a failing-before regression test. Collision checks run before
-implementation; race losses are recorded, not hidden.
+Account-level snapshot at the same date: 73 further pull requests open across
+13 repositories (not counted as merged work). See
+[docs/evidence.md](docs/evidence.md) for the query and dedup rules.
+
+Every bug fix above carries a failing-before regression test. A few merged PRs
+are documentation improvements; they are counted as contributions, not as
+verified defect fixes.
 
 ## Ethics & attribution
 
 Automated contribution tooling earns its keep only while it stays honest:
 
-- **AI attribution stays visible.** PRs produced by agents say so, in the PR body
-  and in the commit trail.
-- **A human review gate is part of the pipeline.** Nothing is merged without a
-  person reading it. The radar proposes; you dispose.
-- **Collision checks protect maintainers.** Duplicate PRs waste their time more
-  than ours — `collision-guard` exists to prevent exactly that.
-- **No fake volume.** Fixes are real bugs with failing-before tests. Docs-drive-by
-  and whitespace mass-edits are not contributions.
-
-If your use case is "farm a contribution graph", this pack will work — and you
-will deserve the reputation that follows. Don't.
+- **Check each target repo's CONTRIBUTING.md and AI policy before contributing.**
+- **Disclose AI involvement** where the repo asks for it; several large projects do.
+- **A human reads every diff before it is submitted.** The pipeline proposes; a
+  person approves and is responsible for what lands.
+- **Collision checks run before implementation** so maintainers never see a
+  duplicate of work already in flight.
+- **History is mixed**: the 100 merged PRs include verified defect fixes with
+  failing-before tests, and smaller documentation improvements. Both are counted
+  as contributions; only the former is cited as evidence of the mining method.
 
 ## License
 
