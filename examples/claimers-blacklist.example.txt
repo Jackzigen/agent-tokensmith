@@ -1,0 +1,8 @@
+# Format: one GitHub username per line. Names starting with # are comments.
+# This file is LOCAL ONLY (.gitignore'd) — never commit real usernames.
+# Add an account after it self-claims issues you wanted twice; review monthly
+# and remove entries that go quiet.
+#
+# Example (replace with real entries locally):
+# serial-claimer-1
+# serial-claimer-2

@@ -1,0 +1,38 @@
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skill size limit (each SKILL.md < 5000 chars)
+        run: |
+          fail=0
+          for f in skills/*/SKILL.md; do
+            n=$(wc -m < "$f")
+            echo "$f: $n chars"
+            if [ "$n" -ge 5000 ]; then echo "::error::$f exceeds 5000 chars"; fail=1; fi
+          done
+          exit $fail
+      - name: Required structure
+        run: |
+          for d in skills/*/; do
+            [ -f "$d/SKILL.md" ] || { echo "::error::missing SKILL.md in $d"; exit 1; }
+            head -1 "$d/SKILL.md" | grep -q "^---$" || { echo "::error::$d/SKILL.md missing frontmatter"; exit 1; }
+            grep -q "^name:" "$d/SKILL.md" || { echo "::error::$d/SKILL.md missing name"; exit 1; }
+            grep -q "^description:" "$d/SKILL.md" || { echo "::error::$d/SKILL.md missing description"; exit 1; }
+          done
+      - name: Shell scripts are executable-checked
+        run: |
+          for f in scripts/*.sh; do
+            bash -n "$f" || { echo "::error::$f has a syntax error"; exit 1; }
+          done
+      - name: No real usernames in blacklist templates
+        run: |
+          ! grep -rE "^[a-zA-Z0-9-]+$" examples/claimers-blacklist.example.txt \
+            | grep -v "^#" | grep -v "serial-claimer" \
+            && echo "template clean"
