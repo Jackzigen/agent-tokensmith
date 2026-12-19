@@ -2,7 +2,7 @@
 
 ## Launch tweets
 
-### X (English) — 262 weighted chars, fits free tier
+### X (English) — ~256 weighted chars with the link, fits free tier
 
 ```text
 4 days. 4 AI agents. 100+ merged PRs across 15 repos — including the #4 most-starred project on GitHub.
@@ -14,7 +14,7 @@ The token-saving playbook that made it possible is now a free Agent Skills pack:
 github.com/Jackzigen/agent-tokensmith
 ```
 
-### X self-reply (thread, no limit concern)
+### X self-reply 1 (thread)
 
 ```text
 What's inside:
@@ -45,7 +45,8 @@ github.com/Jackzigen/agent-tokensmith
 ## Launch timing
 
 - X: 21:00–23:00 Beijing (US morning). 即刻: same evening.
-- Attach no image; the README table renders in the GitHub embed card.
+- GitHub's link card shows the repo description and social preview image, not README tables — if you want the proof table visible, screenshot it or pin the repo.
+- Split the long self-reply into two replies if you ever move it off a thread.
 
 ## Post-launch checklist
 
