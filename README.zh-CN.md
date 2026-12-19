@@ -1,8 +1,9 @@
 # agent-tokensmith
 
-**5 个轻量级 Agent Skills，帮助 AI 编程助手减少重复工作和 Token 消耗。**
+**面向「在不熟悉的仓库里做贡献」场景的 AI 编码助手 Preflight 工具包。**
 
-涵盖分片代码审查、任务分配、重复贡献检查、提交前验证和 Token 预算管理。
+覆盖重复工作防范、隐藏 CI 门禁发现和 Token 预算管理——最浪费 token 的时刻
+是动手写代码之前，这包工具就管那一刻。
 
 经验来自作者在 **15 个开源仓库中获得合并的 100 个 PR**——包括
 [morluto/rea](https://github.com/morluto/rea) 和

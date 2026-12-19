@@ -1,9 +1,10 @@
 # agent-tokensmith
 
-**Five small Agent Skills for more efficient AI-assisted development.**
+**A preflight toolkit for AI coding agents contributing to unfamiliar repositories.**
 
-Practical techniques for scoped code review, task routing, duplicate-work
-prevention, pre-PR checks, and token budgeting.
+Checks and workflows for duplicate-work prevention, hidden CI gates, and token
+budgeting — built for the moment *before* you start coding, which is where most
+wasted tokens happen.
 
 Distilled from experience contributing **100 merged pull requests across 15
 open-source repositories** — including [morluto/rea](https://github.com/morluto/rea)

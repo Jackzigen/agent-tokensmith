@@ -51,6 +51,9 @@ while :; do
   [ "$COUNT" -eq 0 ] && break
   while IFS= read -r line; do
     echo "$line"
+    if echo "$line" | grep -q "UNVERIFIABLE"; then
+      incomplete=1
+    fi
     if echo "$line" | grep -q "PR #.*\[open\]"; then
       echo "    ^ COLLISION CANDIDATE"
       collisions=$((collisions + 1))
